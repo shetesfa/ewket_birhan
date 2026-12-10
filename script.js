@@ -23,23 +23,30 @@
     };
   }
 
-  var now = new Date();
-  var et = toEthiopian(now);
+  function renderDate() {
+    var now = new Date();
+    var et = toEthiopian(now);
 
-  var chip = $('#dateChip');
-  if (chip) {
-    $('#dateText').textContent = DAYS[now.getDay()] + '፣ ' + MONTHS[et.month - 1] + ' ' + et.day + ' ቀን ' + et.year + ' ዓ.ም';
-    chip.hidden = false;
+    var chip = $('#dateChip');
+    if (chip) {
+      $('#dateText').textContent = DAYS[now.getDay()] + '፣ ' + MONTHS[et.month - 1] + ' ' + et.day + ' ቀን ' + et.year + ' ዓ.ም';
+      chip.hidden = false;
+    }
+
+    // Years of service since Yekatit 20, 1970 E.C.
+    var years = et.year - 1970;
+    if (et.month < 6 || (et.month === 6 && et.day < 20)) years -= 1;
+    var yc = $('#yearsCount');
+    if (yc && years > 0) { yc.setAttribute('data-count', years); yc.textContent = years; }
+
+    var yr = $('#year');
+    if (yr) yr.textContent = now.getFullYear();
+
+    // Re-render just after midnight so an open page rolls to the new day.
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+    setTimeout(renderDate, next - now);
   }
-
-  // Years of service since Yekatit 20, 1970 E.C.
-  var years = et.year - 1970;
-  if (et.month < 6 || (et.month === 6 && et.day < 20)) years -= 1;
-  var yc = $('#yearsCount');
-  if (yc && years > 0) { yc.setAttribute('data-count', years); yc.textContent = years; }
-
-  var yr = $('#year');
-  if (yr) yr.textContent = now.getFullYear();
+  renderDate();
 
   /* ---------- Theme ---------- */
   var root = document.documentElement;
