@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shetesfa.github.io/ewket_birhan/sitemap.xml
